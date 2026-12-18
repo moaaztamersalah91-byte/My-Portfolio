@@ -8,7 +8,7 @@
   function t(k){return (I18N[document.documentElement.lang]||I18N.en)[k]||k} window.MOAazT=t;
   function updateDocumentTitle(){const lang=document.documentElement.lang;const path=location.pathname.toLowerCase();let key='homeTitle';if(path.endsWith('/projects.html'))key='projectsTitleDoc';else if(path.endsWith('/about.html'))key='aboutTitleDoc';else if(path.endsWith('/contact.html'))key='contactTitleDoc';else if(path.endsWith('/admin.html'))key='dashboardTitleDoc';else if(path.endsWith('/project.html'))key='projectTitleDoc';document.title=t(key)}
   function apply(){const dict=I18N[document.documentElement.lang]||I18N.en;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=dict[el.dataset.i18n];if(v!==undefined)el.innerHTML=v});document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>el.placeholder=dict[el.dataset.i18nPlaceholder]||'');const b=document.getElementById('langBtn');if(b){b.textContent=document.documentElement.lang==='ar'?'EN':'AR';b.setAttribute('aria-label',dict.languageToggle)}const tb=document.getElementById('themeBtn');if(tb)tb.setAttribute('aria-label',dict.themeToggle);updateDocumentTitle();}
-  function setTheme(theme){document.documentElement.dataset.theme=theme;localStorage.setItem(themeKey,theme)} setTheme(localStorage.getItem(themeKey)||'light');
+  function setTheme(theme){document.documentElement.dataset.theme=theme;localStorage.setItem(themeKey,theme)} setTheme(localStorage.getItem(themeKey)||'dark');
   function curtain(){const c=document.getElementById('theme-curtain');if(!c)return;c.classList.remove('run');void c.offsetWidth;c.classList.add('run')}
   window.addEventListener('moaaz:admin-message-live',()=>{renderAdmin();});
   function initMobileMenu(){
